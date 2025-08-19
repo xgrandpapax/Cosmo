@@ -1,0 +1,1 @@
+const storage = require('../utils/storage');module.exports=async(client,oldCh,newCh)=>{try{if(!oldCh.guild)return;const g=storage.loadGuild(oldCh.guild.id);const chId=g.channels.log||g.channels.modlog;if(!chId)return;const ch=oldCh.guild.channels.cache.get(chId);if(!ch)return;ch.send({content:`✏️ **Channel updated:** ${oldCh.name} -> ${newCh.name}`}).catch(()=>{});}catch{}};

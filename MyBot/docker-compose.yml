@@ -1,0 +1,21 @@
+
+version: '3.8'
+services:
+  cosmo-bot:
+    build: ./dyno_premium_multi_v3
+    container_name: cosmo-bot
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - TOKEN=your_bot_token_here
+    volumes:
+      - ./dyno_premium_multi_v3:/app
+  cosmo-dashboard:
+    build: ./dyno_premium_multi_v3/web
+    container_name: cosmo-dashboard
+    ports:
+      - "80:3000"
+      - "443:3443"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

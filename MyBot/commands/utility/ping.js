@@ -1,0 +1,1 @@
+module.exports={name:'ping',perms:[],async execute(client,message,args){const sent=await message.channel.send('Pinging...');const latency=sent.createdTimestamp-message.createdTimestamp;sent.edit(`🏓 Pong! Latency: ${latency}ms`);}};

@@ -1,0 +1,1 @@
+const storage = require('../utils/storage');module.exports=async(client,channel)=>{try{if(!channel.guild)return;const g=storage.loadGuild(channel.guild.id);const chId=g.channels.log||g.channels.modlog;if(!chId)return;const ch=channel.guild.channels.cache.get(chId);if(!ch)return;ch.send({content:`📁 **Channel created:** ${channel.name}`}).catch(()=>{});}catch{}};

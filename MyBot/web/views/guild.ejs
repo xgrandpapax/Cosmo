@@ -1,0 +1,18 @@
+
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Guild Settings</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="space">
+  <div class="card">
+    <h2>Settings for <%= guild.name %></h2>
+    <form action="/guild/<%= guild.id %>/save" method="post">
+      <label>Prefix: <input name="prefix" value="<%= conf.prefix %>"></label><br>
+      <label>Welcome Channel ID: <input name="welcomeChannel" value="<%= conf.channels.welcome %>"></label><br>
+      <label>Goodbye Channel ID: <input name="goodbyeChannel" value="<%= conf.channels.goodbye %>"></label><br>
+      <label>Log Channel ID: <input name="logChannel" value="<%= conf.channels.log %>"></label><br>
+      <label>Welcome Text:<br><textarea name="welcomeText" rows="4" cols="50"><%= conf.welcome.text %></textarea></label><br>
+      <button type="submit">Save</button>
+    </form>
+    <a href="/dashboard">Back</a>
+  </div>
+</body></html>

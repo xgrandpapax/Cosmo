@@ -1,0 +1,1 @@
+module.exports={name:'8ball',async execute(client,message,args){const q=args.join(' ');if(!q)return message.reply('Ask a question.');const answers=['Yes','No','Maybe','Ask later','Definitely','Absolutely not'];const pick=answers[Math.floor(Math.random()*answers.length)];message.reply(`🎱 ${pick}`);}};
